@@ -1,0 +1,57 @@
+import random as rnd
+import numpy as np
+
+class stensaxpåse:
+    def __init__(self, *en_eller_två_namn):
+        self.spelare = en_eller_två_namn
+        self.sten = "sten"
+        self.sax = "sax"
+        self.påse = "påse"
+
+    def poängomvandling(self, *två_värden):
+        T = två_värden
+        if T[0] == T[1]:
+            return "Lika: ingen får poäng", (0,0)
+        
+        elif (T[0] == self.sax and T[1] == self.sten) or (T[0]==self.påse and T[1]==self.sax) or (T[0]==self.sten and T[1]==self.påse):
+            return f"{T[0]} mot {T[1]}, {T[1]} slår {T[0]}: Poäng till {self.spelare[1]}!", (0,1)
+        
+        elif (T[1] == self.sax and T[0] == self.sten) or (T[1]==self.påse and T[0]==self.sax) or (T[1]==self.sten and T[0]==self.påse):
+            return f"{T[0]} mot {T[1]}, {T[0]} slår {T[1]}: Poäng till {self.spelare[0]}!", (1,0)
+
+    def börja_spela(self, single=False):
+        bäst_av = int(input("Välj bäst av:"))
+        spelare1 = []
+        spelare2 = []
+
+        poängvärde1 = np.sum(np.array(spelare1))
+        poängvärde2 = np.sum(np.array(spelare2))
+
+        while poängvärde1 + poängvärde2 <= bäst_av:
+
+            val1 = str(input(f"{self.spelare[0]}: välj sten, sax eller påse: "))
+
+            for i in range(20):
+                print(".")
+
+            val2 = str(input(f"{self.spelare[1]}: välj sten, sax eller påse: "))
+            poäng = self.poängomvandling(val1, val2)
+
+            print(".")
+            print(".")
+
+            spelare1.append(poäng[1][0])
+            spelare2.append(poäng[1][1])
+            print(poäng[0])
+        
+        if poängvärde1 == poängvärde2:
+            print("Oavgjort, Vill ni spela igen?")
+
+        elif poängvärde1 > poängvärde2:
+            print(f"Grattis {self.spelare[0]}, du har vunnit!")
+
+        elif poängvärde1 < poängvärde2:
+            print(f"Grattis {self.spelare[1]}, du har vunnit!")
+        
+    def börja_spela_själv(self):
+        pass
